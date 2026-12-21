@@ -94,6 +94,7 @@ Runway codes aren't friendly to read, so each sensor also carries the same infor
 | `runway_position` | `northern` | Which of the two parallel runways is in use |
 | `week_commencing` | `21/09/2026` | The Monday this schedule applies from |
 | `next_week` | `27L` | What this sensor changes to on Monday |
+| `table_ends` | `28/12/2026` | The last week the bundled schedule covers |
 | `alternate_runway` | `27L` | Night sensor only — the secondary runway |
 
 So for "are they coming in over us first thing?", the attribute is usually what you want rather than the state:
@@ -134,7 +135,7 @@ These sensors report the **scheduled** runway, not the one in use right now. Hea
 
 For what's actually happening, pair this with my [Heathrow Arrivals](http://github.com/anthonyjhicks/heathrow-arrivals) integration, which reads the live arrival runway from the Heathrow (EGLL) ATIS.
 
-The bundled schedule covers 2026 and is refreshed here each year when Heathrow publishes the next programme.
+The bundled schedule covers 2026 and is refreshed here each year when Heathrow publishes the next programme. If it runs out before you update, the sensors read `No data` and Home Assistant logs a warning saying when the table ended.
 
 ## Also worth a look
 
@@ -148,7 +149,7 @@ Please report any [Issues](http://github.com/anthonyjhicks/heathrow-landings/iss
 ***
 
 [heathrow-landings]: https://github.com/anthonyjhicks/heathrow-landings
-[programme]: https://www.heathrow.com/content/dam/heathrow/web/common/documents/company/local-community/noise/operations/runway-alternation/Runway_Alternation_Programme_2026.pdf
+[programme]: https://www.heathrow.com/content/dam/heathrow/web/common/documents/company/local-community/noise/operations/runway-alternation/Heathrow_Runway_Alternation_Programme_2026.pdf
 [buymecoffee]: https://www.buymeacoffee.com/anthonyjhicks
 [buymecoffeebadge]: https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg?style=for-the-badge
 [commits-shield]: https://img.shields.io/github/commit-activity/y/anthonyjhicks/heathrow-landings.svg?style=for-the-badge
